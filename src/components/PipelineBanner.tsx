@@ -30,10 +30,10 @@ const PipelineBanner: React.FC<PipelineBannerProps> = ({
   approvedCount,
 }) => {
   return (
-    <section className="bg-[#EFE9DF] border-b border-[#141210]/12">
+    <section className="bg-[#F1F5F9] border-b border-[#0F172A]/12">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Top Row: Pipeline Stages + Run CTA */}
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5 pb-6 border-b border-[#141210]/12">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5 pb-6 border-b border-[#0F172A]/12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 flex-1">
             {STAGES.map((stage, idx) => {
               const isActive = running && pipelineStep === idx;
@@ -43,22 +43,22 @@ const PipelineBanner: React.FC<PipelineBannerProps> = ({
                   key={stage.num}
                   className={`px-3.5 py-2.5 border transition-colors ${
                     isActive
-                      ? "bg-[#12100E] text-[#FAF5EE] border-[#12100E]"
+                      ? "bg-[#0F172A] text-[#F8FAFC] border-[#0F172A]"
                       : isDone
-                      ? "bg-[#FAF6F0] text-[#141210] border-[#9A5B36]/45"
-                      : "bg-[#F6F2EB] text-[#141210]/55 border-[#141210]/12"
+                      ? "bg-[#F8FAFC] text-[#0F172A] border-[#2563EB]/45"
+                      : "bg-[#F8FAFC] text-[#0F172A]/55 border-[#0F172A]/12"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-0.5">
                     <span
                       className={`text-[10px] font-bold tracking-[0.18em] ${
-                        isActive ? "text-[#E7D4BD]" : "text-[#9A5B36]"
+                        isActive ? "text-[#DBEAFE]" : "text-[#2563EB]"
                       }`}
                     >
                       {stage.num}
                     </span>
                     {isDone && !isActive && (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#2E6F4E]" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#059669]" />
                     )}
                   </div>
                   <div className="font-display text-xs font-semibold">
@@ -74,7 +74,7 @@ const PipelineBanner: React.FC<PipelineBannerProps> = ({
             type="button"
             disabled={running}
             onClick={onRunPipeline}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#12100E] text-[#FAF5EE] text-xs font-semibold tracking-[0.12em] uppercase hover:bg-[#9A5B36] disabled:opacity-60 transition-colors shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0F172A] text-[#F8FAFC] text-xs font-semibold tracking-[0.12em] uppercase hover:bg-[#2563EB] disabled:opacity-60 transition-colors shrink-0"
           >
             <Play className="w-3.5 h-3.5" />
             {running ? "Running Pipeline..." : "Run AI Localization Pipeline"}
@@ -84,9 +84,9 @@ const PipelineBanner: React.FC<PipelineBannerProps> = ({
         {/* Bottom Telemetry Strip */}
         <div className="pt-5 grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="flex items-center gap-3">
-            <ShieldCheck className="w-4 h-4 text-[#9A5B36] shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-[#2563EB] shrink-0" />
             <div>
-              <span className="block text-[10px] font-semibold tracking-[0.16em] uppercase text-[#141210]/55">
+              <span className="block text-[10px] font-semibold tracking-[0.16em] uppercase text-[#0F172A]/55">
                 QA Compliance
               </span>
               <span className="font-display text-xl font-bold">{qaScore}%</span>
@@ -94,9 +94,9 @@ const PipelineBanner: React.FC<PipelineBannerProps> = ({
           </div>
 
           <div className="flex items-center gap-3">
-            <Braces className="w-4 h-4 text-[#9A5B36] shrink-0" />
+            <Braces className="w-4 h-4 text-[#2563EB] shrink-0" />
             <div>
-              <span className="block text-[10px] font-semibold tracking-[0.16em] uppercase text-[#141210]/55">
+              <span className="block text-[10px] font-semibold tracking-[0.16em] uppercase text-[#0F172A]/55">
                 Placeholders Safe
               </span>
               <span className="font-display text-xl font-bold">
@@ -106,9 +106,9 @@ const PipelineBanner: React.FC<PipelineBannerProps> = ({
           </div>
 
           <div className="flex items-center gap-3">
-            <Lock className="w-4 h-4 text-[#9A5B36] shrink-0" />
+            <Lock className="w-4 h-4 text-[#2563EB] shrink-0" />
             <div>
-              <span className="block text-[10px] font-semibold tracking-[0.16em] uppercase text-[#141210]/55">
+              <span className="block text-[10px] font-semibold tracking-[0.16em] uppercase text-[#0F172A]/55">
                 Glossary Locks Active
               </span>
               <span className="font-display text-xl font-bold">{activeLocks}</span>
@@ -116,9 +116,9 @@ const PipelineBanner: React.FC<PipelineBannerProps> = ({
           </div>
 
           <div className="flex items-center gap-3">
-            <CheckCircle2 className="w-4 h-4 text-[#2E6F4E] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0" />
             <div>
-              <span className="block text-[10px] font-semibold tracking-[0.16em] uppercase text-[#141210]/55">
+              <span className="block text-[10px] font-semibold tracking-[0.16em] uppercase text-[#0F172A]/55">
                 Approved to Ship
               </span>
               <span className="font-display text-xl font-bold">

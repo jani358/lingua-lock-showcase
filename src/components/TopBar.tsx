@@ -20,22 +20,27 @@ const TopBar: React.FC<TopBarProps> = ({
   onExportCSV,
 }) => {
   return (
-    <header className="sticky top-0 z-30 bg-[#12100E] text-[#FAF5EE] border-b border-white/10">
+    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm text-[#0F172A] border-b border-[#E2E8F0]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Brand */}
-        <div className="flex items-center gap-3 shrink-0">
-          <span className="font-display font-bold text-lg tracking-tight">
-            LinguaLock<span className="text-[#C98A5B]">.</span>
+        <div className="flex items-center gap-2.5 shrink-0">
+          <img
+            src="/logo.svg"
+            alt="LinguaLock logo"
+            className="w-7 h-7 rounded-md shrink-0"
+          />
+          <span className="font-semibold text-base tracking-tight text-[#0F172A]">
+            LinguaLock
           </span>
-          <span className="hidden md:inline-block h-4 w-[1px] bg-white/15" />
-          <span className="hidden md:inline-block text-[10px] font-semibold tracking-[0.2em] uppercase text-[#FAF5EE]/60">
+          <span className="hidden md:inline-block h-4 w-[1px] bg-[#E2E8F0]" />
+          <span className="hidden md:inline-block text-[11px] font-medium text-[#64748B]">
             AI Localization Workbench
           </span>
         </div>
 
         {/* Dataset Switcher */}
         <nav
-          className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-white/[0.06] border border-white/10"
+          className="hidden lg:flex items-center gap-1 p-1 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0]"
           aria-label="Select preset dataset"
         >
           {DATASET_KEYS.map((key) => {
@@ -45,10 +50,10 @@ const TopBar: React.FC<TopBarProps> = ({
                 key={key}
                 type="button"
                 onClick={() => onSelectDataset(key)}
-                className={`px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide transition-colors ${
+                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                   active
-                    ? "bg-[#FAF5EE] text-[#12100E]"
-                    : "text-[#FAF5EE]/70 hover:text-white"
+                    ? "bg-white text-[#0F172A] shadow-sm border border-[#E2E8F0]"
+                    : "text-[#475569] hover:text-[#0F172A] border border-transparent"
                 }`}
               >
                 {DATASET_LABELS[key].label}
@@ -62,9 +67,9 @@ const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={onOpenArch}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#C98A5B]/50 text-[#E7D4BD] text-[11px] font-semibold hover:bg-[#C98A5B]/15 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E2E8F0] bg-white text-[#0F172A] text-xs font-medium hover:bg-[#F8FAFC] transition-colors"
           >
-            <Code2 className="w-3.5 h-3.5" />
+            <Code2 className="w-3.5 h-3.5 text-[#2563EB]" />
             <span className="hidden sm:inline">Prompt &amp; Schema</span>
           </button>
 
@@ -72,7 +77,7 @@ const TopBar: React.FC<TopBarProps> = ({
             type="button"
             onClick={onExportJSON}
             title="Export localized JSON"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF5EE] text-[#12100E] text-[11px] font-semibold hover:bg-[#E7D4BD] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#0F172A] text-white text-xs font-medium hover:bg-[#1E293B] transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">JSON</span>
@@ -82,7 +87,7 @@ const TopBar: React.FC<TopBarProps> = ({
             type="button"
             onClick={onExportCSV}
             title="Export review CSV"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 text-[#FAF5EE]/85 text-[11px] font-semibold hover:bg-white/10 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E2E8F0] bg-white text-[#475569] text-xs font-medium hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-colors"
           >
             <FileSpreadsheet className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">CSV</span>
@@ -99,10 +104,10 @@ const TopBar: React.FC<TopBarProps> = ({
               key={key}
               type="button"
               onClick={() => onSelectDataset(key)}
-              className={`shrink-0 px-3 py-1 rounded-full text-[10px] font-semibold tracking-wide transition-colors ${
+              className={`shrink-0 px-3 py-1 rounded-md text-xs font-medium border transition-colors ${
                 active
-                  ? "bg-[#FAF5EE] text-[#12100E]"
-                  : "bg-white/[0.06] text-[#FAF5EE]/70"
+                  ? "bg-[#0F172A] text-white border-[#0F172A]"
+                  : "bg-white text-[#475569] border-[#E2E8F0]"
               }`}
             >
               {DATASET_LABELS[key].label}

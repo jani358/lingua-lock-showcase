@@ -6,9 +6,10 @@
   html,
   body {
     overflow-x: clip;
-    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #F6F2EB;
-    color: #141210;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1,
@@ -16,14 +17,19 @@
   h3,
   h4,
   .font-display {
-    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   }
 }
 
-/* Subtle custom scrollbars for code/schema panes */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -31,10 +37,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(20, 18, 16, 0.18);
+  background: #cbd5e1;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(154, 91, 54, 0.55);
+  background: #94a3b8;
 }

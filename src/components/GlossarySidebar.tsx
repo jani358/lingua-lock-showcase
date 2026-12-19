@@ -45,14 +45,14 @@ const GlossarySidebar: React.FC<GlossarySidebarProps> = ({
   return (
     <aside className="lg:col-span-4 space-y-6">
       {/* Target Market Selector */}
-      <div className="bg-[#FAF6F0] border border-[#141210]/12 p-5">
+      <div className="bg-[#F8FAFC] border border-[#0F172A]/12 p-5">
         <div className="flex items-center justify-between mb-3">
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.2em] uppercase text-[#9A5B36]">
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.2em] uppercase text-[#2563EB]">
             <Globe2 className="w-3.5 h-3.5" />
             Target Market
           </span>
           {activeLocaleMeta.dir === "rtl" && (
-            <span className="px-2 py-0.5 bg-[#12100E] text-[#E7D4BD] text-[9px] font-bold tracking-widest uppercase">
+            <span className="px-2 py-0.5 bg-[#0F172A] text-[#DBEAFE] text-[9px] font-bold tracking-widest uppercase">
               RTL Layout
             </span>
           )}
@@ -68,8 +68,8 @@ const GlossarySidebar: React.FC<GlossarySidebarProps> = ({
                 onClick={() => onSelectLocale(item.code)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 border text-left transition-colors ${
                   active
-                    ? "bg-[#12100E] text-[#FAF5EE] border-[#12100E]"
-                    : "bg-white/70 text-[#141210] border-[#141210]/12 hover:border-[#9A5B36]/50"
+                    ? "bg-[#0F172A] text-[#F8FAFC] border-[#0F172A]"
+                    : "bg-white/70 text-[#0F172A] border-[#0F172A]/12 hover:border-[#2563EB]/50"
                 }`}
               >
                 <div>
@@ -81,7 +81,7 @@ const GlossarySidebar: React.FC<GlossarySidebarProps> = ({
                   </span>
                   <span
                     className={`block text-[10px] ${
-                      active ? "text-[#E7D4BD]" : "text-[#141210]/55"
+                      active ? "text-[#DBEAFE]" : "text-[#0F172A]/55"
                     }`}
                   >
                     {item.market}
@@ -95,14 +95,14 @@ const GlossarySidebar: React.FC<GlossarySidebarProps> = ({
           })}
         </div>
 
-        <p className="text-[11px] text-[#141210]/65 leading-relaxed pt-2 border-t border-[#141210]/10">
+        <p className="text-[11px] text-[#0F172A]/65 leading-relaxed pt-2 border-t border-[#0F172A]/10">
           {activeLocaleMeta.charExpansionNote}
         </p>
       </div>
 
       {/* Tone Profile */}
-      <div className="bg-[#FAF6F0] border border-[#141210]/12 p-5">
-        <span className="block text-[10px] font-bold tracking-[0.2em] uppercase text-[#9A5B36] mb-3">
+      <div className="bg-[#F8FAFC] border border-[#0F172A]/12 p-5">
+        <span className="block text-[10px] font-bold tracking-[0.2em] uppercase text-[#2563EB] mb-3">
           Register &amp; Tone Rules
         </span>
         <div className="flex flex-col gap-1.5">
@@ -115,8 +115,8 @@ const GlossarySidebar: React.FC<GlossarySidebarProps> = ({
                 onClick={() => onSelectTone(t)}
                 className={`px-3.5 py-2 border text-left text-xs font-medium transition-colors ${
                   active
-                    ? "bg-[#9A5B36] text-[#FAF5EE] border-[#9A5B36]"
-                    : "bg-white/70 text-[#141210] border-[#141210]/12 hover:border-[#9A5B36]/50"
+                    ? "bg-[#2563EB] text-[#F8FAFC] border-[#2563EB]"
+                    : "bg-white/70 text-[#0F172A] border-[#0F172A]/12 hover:border-[#2563EB]/50"
                 }`}
               >
                 {t}
@@ -127,24 +127,24 @@ const GlossarySidebar: React.FC<GlossarySidebarProps> = ({
       </div>
 
       {/* Brand Glossary Lock Manager */}
-      <div className="bg-[#FAF6F0] border border-[#141210]/12 p-5">
+      <div className="bg-[#F8FAFC] border border-[#0F172A]/12 p-5">
         <div className="flex items-center justify-between mb-1.5">
-          <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#9A5B36]">
+          <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#2563EB]">
             Locked Brand Glossary
           </span>
-          <span className="text-[10px] font-semibold text-[#141210]/55">
+          <span className="text-[10px] font-semibold text-[#0F172A]/55">
             {glossary.filter((g) => g.locked).length} locked
           </span>
         </div>
-        <p className="text-[11px] text-[#141210]/60 mb-4 leading-relaxed">
+        <p className="text-[11px] text-[#0F172A]/60 mb-4 leading-relaxed">
           Edit or toggle any rule below to watch deterministic QA re-check every segment live.
         </p>
 
-        <div className="divide-y divide-[#141210]/10 border-t border-b border-[#141210]/10 mb-4">
+        <div className="divide-y divide-[#0F172A]/10 border-t border-b border-[#0F172A]/10 mb-4">
           {glossary.map((term) => (
             <div key={term.id} className="py-3 space-y-1.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[#141210]">
+                <span className="text-xs font-semibold text-[#0F172A]">
                   {term.source}
                 </span>
                 <button
@@ -153,8 +153,8 @@ const GlossarySidebar: React.FC<GlossarySidebarProps> = ({
                   title={term.locked ? "Unlock term" : "Lock term"}
                   className={`inline-flex items-center gap-1 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider border transition-colors ${
                     term.locked
-                      ? "bg-[#12100E] text-[#E7D4BD] border-[#12100E]"
-                      : "bg-transparent text-[#141210]/50 border-[#141210]/20"
+                      ? "bg-[#0F172A] text-[#DBEAFE] border-[#0F172A]"
+                      : "bg-transparent text-[#0F172A]/50 border-[#0F172A]/20"
                   }`}
                 >
                   {term.locked ? (
@@ -174,7 +174,7 @@ const GlossarySidebar: React.FC<GlossarySidebarProps> = ({
                 value={term.preferredByLocale[locale] || ""}
                 onChange={(e) => onUpdatePreferred(term.id, e.target.value)}
                 aria-label={`Preferred ${activeLocaleMeta.name} translation for ${term.source}`}
-                className="w-full px-2.5 py-1.5 bg-white border border-[#141210]/15 text-xs outline-none focus:border-[#9A5B36]"
+                className="w-full px-2.5 py-1.5 bg-white border border-[#0F172A]/15 text-xs outline-none focus:border-[#2563EB]"
               />
             </div>
           ))}
@@ -182,7 +182,7 @@ const GlossarySidebar: React.FC<GlossarySidebarProps> = ({
 
         {/* Add Custom Rule */}
         <form onSubmit={handleAdd} className="space-y-2">
-          <span className="block text-[10px] font-semibold tracking-[0.16em] uppercase text-[#141210]/55">
+          <span className="block text-[10px] font-semibold tracking-[0.16em] uppercase text-[#0F172A]/55">
             Add Custom Locked Term
           </span>
           <input
@@ -190,7 +190,7 @@ const GlossarySidebar: React.FC<GlossarySidebarProps> = ({
             placeholder="Source term (e.g. Zero Fees)"
             value={newSource}
             onChange={(e) => setNewSource(e.target.value)}
-            className="w-full px-3 py-2 bg-white border border-[#141210]/15 text-xs outline-none focus:border-[#9A5B36]"
+            className="w-full px-3 py-2 bg-white border border-[#0F172A]/15 text-xs outline-none focus:border-[#2563EB]"
           />
           <input
             type="text"
@@ -198,11 +198,11 @@ const GlossarySidebar: React.FC<GlossarySidebarProps> = ({
             placeholder={`Locked ${activeLocaleMeta.name} wording`}
             value={newTarget}
             onChange={(e) => setNewTarget(e.target.value)}
-            className="w-full px-3 py-2 bg-white border border-[#141210]/15 text-xs outline-none focus:border-[#9A5B36]"
+            className="w-full px-3 py-2 bg-white border border-[#0F172A]/15 text-xs outline-none focus:border-[#2563EB]"
           />
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-1.5 py-2 bg-[#12100E] text-[#FAF5EE] text-[11px] font-semibold tracking-[0.12em] uppercase hover:bg-[#9A5B36] transition-colors"
+            className="w-full inline-flex items-center justify-center gap-1.5 py-2 bg-[#0F172A] text-[#F8FAFC] text-[11px] font-semibold tracking-[0.12em] uppercase hover:bg-[#2563EB] transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Locked Rule

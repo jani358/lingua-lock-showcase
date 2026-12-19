@@ -200,7 +200,7 @@ const App: React.FC = () => {
   }, [segments, glossary]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F2EB] text-[#141210]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
       <TopBar
         dataset={dataset}
         onSelectDataset={handleSelectDataset}
@@ -223,14 +223,14 @@ const App: React.FC = () => {
       <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
-            <span className="block text-[10px] font-bold tracking-[0.22em] uppercase text-[#9A5B36] mb-1">
+            <span className="block text-[10px] font-bold tracking-[0.22em] uppercase text-[#2563EB] mb-1">
               Active Dataset
             </span>
             <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
               {DATASET_LABELS[dataset].label}
             </h1>
           </div>
-          <p className="text-xs sm:text-sm text-[#141210]/65 max-w-md">
+          <p className="text-xs sm:text-sm text-[#0F172A]/65 max-w-md">
             {DATASET_LABELS[dataset].desc}
           </p>
         </div>
@@ -257,8 +257,8 @@ const App: React.FC = () => {
         </div>
       </main>
 
-      <footer className="border-t border-[#141210]/12 bg-[#EFE9DF] py-5">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#141210]/60">
+      <footer className="border-t border-[#0F172A]/12 bg-[#F1F5F9] py-5">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#0F172A]/60">
           <span>LinguaLock - AI Glossary-Locked Localization Workbench</span>
           <span>Placeholder Masking · Glossary Enforcement · Deterministic QA</span>
         </div>
